@@ -36,6 +36,13 @@ if "qmk/.github/.github/workflows/" in text:
 container = "ghcr.io/qmk/qmk_cli@sha256:b7d7fa8fb4432b569931de5ad59098cb788f440ed61a62c5126746b71aee0f4a"
 if f"container: {container}" not in build:
     fail("firmware build must use the audited qmk_cli image digest")
+dev = workflow.parents[2] / ".devcontainer"
+if f'"image": "{container}"' not in (dev / "devcontainer.json").read_text():
+    fail("devcontainer must use the same pinned CLI as firmware builds")
+setup = (dev / "setup.sh").read_text()
+refs = re.findall(r"repository: vial-kb/vial-qmk\s+ref: ([0-9a-f]{40})", text)
+if not refs or len(set(refs)) != 1 or f"revision={refs[0]}" not in setup.splitlines():
+    fail("devcontainer and CI must agree on the Vial-QMK revision")
 if "qmk_cli:latest" in text:
     fail("workflow must not use mutable qmk_cli:latest")
 if "pip install" in build:
