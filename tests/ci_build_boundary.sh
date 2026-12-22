@@ -49,10 +49,10 @@ if "runs-on: ubuntu-24.04" not in build or "runs-on: ubuntu-24.04" not in publis
     fail("build and publish jobs must stay on the explicit Ubuntu 24.04 runner family")
 
 checkout_sha = "3d3c42e5aac5ba805825da76410c181273ba90b1"
-upload_sha = "043fb46d1a93c77aae656e7c1c64a875d1fc6a0a"
-download_sha = "3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c"
-github_script_sha = "ed597411d8f924073f98dfc5c65a23a2325f34cd"
-release_sha = "efb35369e0ad2afab669f228072c1b0d510eae64"
+upload_sha = "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+download_sha = "9000827ccba6bdab643e8b6fd33ac0654aef8333"
+github_script_sha = "3a2844b7e9c422d3c10d287c895573f7108da1b3"
+release_sha = "b8fc24e13ab96efed5a0dd7ec0e96411a26065e3"
 
 if f"uses: actions/checkout@{checkout_sha}" not in build:
     fail("local build checkout action must be pinned by commit SHA")
