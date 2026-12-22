@@ -36,6 +36,13 @@ if "qmk/.github/.github/workflows/" in text:
 container = "ghcr.io/qmk/qmk_cli@sha256:b7d7fa8fb4432b569931de5ad59098cb788f440ed61a62c5126746b71aee0f4a"
 if f"container: {container}" not in build:
     fail("firmware build must use the audited qmk_cli image digest")
+dev = workflow.parents[2] / ".devcontainer"
+if f'"image": "{container}"' not in (dev / "devcontainer.json").read_text():
+    fail("devcontainer must use the same pinned CLI as firmware builds")
+setup = (dev / "setup.sh").read_text()
+refs = re.findall(r"repository: vial-kb/vial-qmk\s+ref: ([0-9a-f]{40})", text)
+if not refs or len(set(refs)) != 1 or f"revision={refs[0]}" not in setup.splitlines():
+    fail("devcontainer and CI must agree on the Vial-QMK revision")
 if "qmk_cli:latest" in text:
     fail("workflow must not use mutable qmk_cli:latest")
 if "pip install" in build:
@@ -49,10 +56,10 @@ if "runs-on: ubuntu-24.04" not in build or "runs-on: ubuntu-24.04" not in publis
     fail("build and publish jobs must stay on the explicit Ubuntu 24.04 runner family")
 
 checkout_sha = "3d3c42e5aac5ba805825da76410c181273ba90b1"
-upload_sha = "043fb46d1a93c77aae656e7c1c64a875d1fc6a0a"
-download_sha = "3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c"
-github_script_sha = "ed597411d8f924073f98dfc5c65a23a2325f34cd"
-release_sha = "efb35369e0ad2afab669f228072c1b0d510eae64"
+upload_sha = "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+download_sha = "9000827ccba6bdab643e8b6fd33ac0654aef8333"
+github_script_sha = "3a2844b7e9c422d3c10d287c895573f7108da1b3"
+release_sha = "b8fc24e13ab96efed5a0dd7ec0e96411a26065e3"
 
 if f"uses: actions/checkout@{checkout_sha}" not in build:
     fail("local build checkout action must be pinned by commit SHA")

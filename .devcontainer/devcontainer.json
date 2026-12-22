@@ -3,7 +3,7 @@
 {
     "name": "QMK CLI",
     // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-    "image": "ghcr.io/qmk/qmk_cli",
+    "image": "ghcr.io/qmk/qmk_cli@sha256:b7d7fa8fb4432b569931de5ad59098cb788f440ed61a62c5126746b71aee0f4a",
     "customizations": {
         "vscode": {
             "extensions": [
@@ -17,7 +17,7 @@
             ]
         }
     },
-    "postCreateCommand": "${containerWorkspaceFolder}/.devcontainer/setup.sh ${containerWorkspaceFolder}"
+    "postCreateCommand": ["bash", ".devcontainer/setup.sh"]
 
     // Features to add to the dev container. More info: https://containers.dev/features.
     // "features": {},
